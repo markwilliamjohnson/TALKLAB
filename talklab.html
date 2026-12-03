@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Constraint lattice · JSON journey replay</title>
+<style>
+  :root { --bg:#f4f6fb;--ink:#152238;--muted:#66758c;--border:#dce3ee;--card:#fff;--blue:#2563eb;--orange:#f97316;--purple:#8755c8;--green:#16a34a;--shadow:0 9px 28px rgba(26,45,81,.07) }
+  *{box-sizing:border-box} html,body{height:100%;margin:0} body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:390px}
+  button{font-family:inherit;cursor:pointer} button:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  header{height:74px;flex:0 0 auto;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border)}
+  .heading{min-width:0}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.12em;color:#4772b8;text-transform:uppercase;margin-bottom:3px}.heading h1{margin:0;font-size:19px;line-height:1.22;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:min(58vw,900px)}.heading p{font-size:11px;color:var(--muted);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .actions{display:flex;gap:9px;align-items:center;flex-shrink:0}.action{font-size:13px;font-weight:770;border-radius:11px;padding:11px 16px;border:1px solid #ced8e7;background:white;color:#193650;box-shadow:0 2px 5px rgba(0,0,0,.025);transition:filter .12s,transform .12s}.action:hover{filter:brightness(.97)}.action:active{transform:translateY(1px)}.action.primary{background:#245cda;color:white;border-color:#245cda;min-width:150px;box-shadow:0 5px 13px #2465d92b}.action:disabled{opacity:.42;cursor:not-allowed}.act-icon{font-size:16px;vertical-align:-1px;margin-right:6px}.kbd{font-size:11px;color:#64748b}
+  main{display:flex;flex:1;min-height:0;flex-direction:column;padding:11px;gap:10px}
+  .canvas-card{min-height:120px;flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+  .canvas-heading{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);min-height:43px}.canvas-heading h2{font-size:12px;letter-spacing:.03em;font-weight:800;margin:0}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);align-items:center;flex-wrap:wrap}.legend span{white-space:nowrap}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}.legend-dot.orange{background:var(--orange)}.legend-dot.green{background:var(--green)}.legend-dot.purple{background:var(--purple)}
+  #graph{flex:1;position:relative;overflow:auto;overscroll-behavior:contain;background:linear-gradient(#fff,#f7f9fd)}.world{position:relative;min-width:860px}.edges{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}.level-band{position:absolute;left:12px;right:12px;border:1px dashed #d7e0ec;border-radius:14px;background:rgba(248,250,254,.8)}.level-band .level-heading{position:absolute;top:12px;left:18px;right:12px;font-size:12px;font-weight:850;color:#33435d;line-height:1.2}.level-desc{font-weight:450;color:#7a879b;margin-left:11px;font-size:11px}
+  .node{position:absolute;display:block;text-align:left;border:1px solid #d8e0ee;background:white;border-radius:12px;padding:9px 11px;box-shadow:0 4px 11px #162c4d0e;color:#14243b;overflow:hidden;white-space:normal;line-height:1.22;transition:border-color .2s,background .2s,box-shadow .2s,opacity .2s,transform .15s}.node:hover{transform:translateY(-1px);border-color:#93b5e5}.node-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:12px;font-weight:850}.node-kind{display:inline-block;color:#778397;background:#f1f4f8;border-radius:100px;padding:2px 7px;font-size:9px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;margin-top:6px}.node[data-kind=wisdom]{border-left:3px solid #88573a}.node[data-kind=concept]{border-left:3px solid #2895c5}.node[data-kind=standard]{border-left:3px solid #179d67}.node[data-kind=risk]{border-left:3px solid #de5073}.node[data-kind=case]{border-left:3px solid #ee9a40}
+  .node.visited{border-color:#4faf77;background:#f4fff7}.node.visited:not(.current){box-shadow:0 3px 12px #22a95e13}.node.current{background:#fff8ef;border:2px solid #ff8534;box-shadow:0 0 0 6px #ff98302c,0 8px 22px #c45a3033;z-index:2}.node.current .node-label{color:#843e14}.node.burst{animation:beat .75s ease-in-out}.node.repeat-burst{animation:repeatbeat 1s ease-in-out}
+  @keyframes beat{0%{transform:scale(.97)}30%{transform:scale(1.07)}65%{transform:scale(.99)}100%{transform:scale(1)}}
+  @keyframes repeatbeat{0%{transform:scale(.97)}25%{transform:scale(1.1)}50%{transform:scale(.96)}75%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .edge{stroke:#d3dce9;stroke-width:1.5;fill:none}.edge.visited{stroke:#91cda9;stroke-width:2.8}.edge.latest{stroke:#fa9a54;stroke-width:3.4}.trail{fill:none;stroke:#8755c8;stroke-width:3;opacity:.78;stroke-dasharray:8 6}.trail.latest{stroke:#fa741c;stroke-width:4;opacity:1;stroke-dasharray:none}.repeat-ring{fill:none;stroke:#f97316;stroke-width:4;stroke-dasharray:6 4}
+  .empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:490px;width:calc(100% - 50px);text-align:center;border:1px dashed #d1dceb;border-radius:18px;padding:28px 25px;background:#fff;box-shadow:0 7px 20px #0f203b0a}.empty .big{font-size:31px}.empty h2{font-size:18px;margin:9px 0}.empty p{line-height:1.6;font-size:13px;color:var(--muted)}.empty strong{color:#294a8d}
+  .narrative{height:154px;flex:0 0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.65fr);gap:16px;padding:17px 21px;overflow:hidden}
+  .narrative-main{min-width:0;overflow:auto}.section-hint{color:#61728a;letter-spacing:.09em;text-transform:uppercase;font-size:10px;font-weight:850;margin:0 0 6px}.phrase{margin:0;font-size:clamp(16px,1.5vw,23px);font-weight:710;line-height:1.36;letter-spacing:-.016em}.reason{margin:6px 0 0;font-size:12px;color:#64748b;line-height:1.35}.narrative-aside{padding-left:19px;border-left:1px solid #e0e6f0;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.counter{font-size:12px;font-weight:780;color:#34445d}.counter .numeric{font-size:19px;color:#1c2c48;letter-spacing:-.02em}.movement{font-size:14px;font-weight:760;color:#475569;line-height:1.32}.movement.up{color:#2563eb}.movement.down{color:#16915d}.movement.repeat{color:#ad5513}.progress{height:7px;border-radius:100px;background:#e9edf5;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#5d8ae5,#905dca,#f97316);border-radius:100px;transition:width .3s ease}.status{min-height:15px;font-size:10px;color:#7b899b}
+  .dragging #graph{outline:3px dashed #5794e9;outline-offset:-7px}.dragging #graph:after{content:'Drop journey JSON here';position:absolute;inset:12px;background:#edf5ffdf;display:grid;place-items:center;font-weight:800;font-size:22px;pointer-events:none}
+  @media(max-width:790px){header{padding:9px 12px;height:auto;min-height:72px;gap:8px}.heading h1{font-size:15px;max-width:34vw}.heading p{font-size:10px;max-width:36vw}.action{padding:10px 10px;font-size:11px}.action.primary{min-width:110px}.act-icon{margin-right:1px} main{padding:7px;gap:7px}.narrative{grid-template-columns:1fr 185px;gap:10px;height:143px;padding:11px}.narrative-aside{padding-left:9px}.phrase{font-size:16px}.canvas-heading{padding:8px}.legend{gap:8px}.level-desc{display:none}}
+  @media(max-height:540px){.narrative{height:118px;padding:9px 13px}.reason{font-size:11px}.canvas-heading{min-height:34px;padding:6px 11px}header{min-height:60px;height:60px}}
+  @media(prefers-reduced-motion:reduce){.node,.progress-fill{transition:none}.node.burst,.node.repeat-burst{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="heading">
+    <div class="eyebrow">Standalone lattice · Offline JSON replay</div>
+    <h1 id="appTitle">Constraint lattice</h1>
+    <p id="appSubtitle">A saved lattice and the movement of a text through it</p>
+  </div>
+  <div class="actions">
+    <input id="jsonFile" type="file" accept=".json,application/json" hidden aria-label="Choose journey JSON file">
+    <button class="action" id="uploadBtn" type="button"><span class="act-icon" aria-hidden="true">↑</span>Upload JSON</button>
+    <button class="action primary" id="replayBtn" type="button" disabled><span id="playIcon" class="act-icon" aria-hidden="true">▶</span><span id="playLabel">Replay journey</span></button>
+  </div>
+</header>
+<main>
+  <section class="canvas-card" aria-label="Conceptual lattice visualization">
+    <div class="canvas-heading"><h2 id="latticeLabel">Lattice structure</h2><div class="legend"><span><i class="legend-dot orange"></i>Current position</span><span><i class="legend-dot green"></i>Visited node</span><span><i class="legend-dot purple"></i>Journey</span></div></div>
+    <div id="graph" aria-label="Scroll area displaying lattice nodes and journey movement">
+      <div class="empty"><div class="big">◇</div><h2>Upload a journey to begin</h2><p>Choose a <strong>v6.6 lattice journey JSON</strong> containing the lattice specification and ordered steps. Then press <strong>Replay journey</strong> to animate each text selection.</p></div>
+    </div>
+  </section>
+  <section class="narrative" aria-live="polite" aria-atomic="false">
+    <div class="narrative-main"><div class="section-hint" id="nowLabel">Ready to load</div><p class="phrase" id="phrase">One JSON file. The lattice and its journey.</p><p class="reason" id="reason">Runs entirely in your browser. No server, AI or internet connection.</p></div>
+    <div class="narrative-aside"><div class="counter"><span class="numeric" id="counter">0 / 0</span> <span id="counterSuffix">steps</span></div><div id="movement" class="movement">—</div><div><div class="progress" role="progressbar" aria-label="Journey progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress"><div class="progress-fill" id="progressFill"></div></div><div class="status" id="status" role="status">Choose a JSON file to start.</div></div></div>
+  </section>
+</main>
+<script>
+(()=>{'use strict';
+  const $=id=>document.getElementById(id);
+  const view=$('graph'),fileInput=$('jsonFile'),playBtn=$('replayBtn');
+  const app={lattice:null,steps:[],nodes:new Map(),positions:new Map(),elementMap:new Map(),edgeMap:new Map(),current:-1,timer:null,playing:false,world:null,svg:null,worldW:0,worldH:0,autoDelay:1600};
+  const svgNS='http://www.w3.org/2000/svg';
+  const svgEl=(tag,attrs={})=>{const e=document.createElementNS(svgNS,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e};
+  const safeText=(x,limit=1200)=>String(x??'').slice(0,limit);
+  function fail(message){$('status').textContent=message;$('status').style.color='#b42318';$('nowLabel').textContent='Import failed';$('reason').textContent='The previous journey, if any, has not been changed.';console.warn(message)}
+  function clearError(){$('status').style.color='#7b899b'}
+  function validate(data){
+    if(!data||typeof data!=='object'||Array.isArray(data))throw Error('The JSON root must be an object.');
+    if(data.format && data.format!=='constraint-lattice-journey')throw Error('Unrecognized JSON format; expected constraint-lattice-journey.');
+    if(data.version!==undefined&&data.version!==1)throw Error('This viewer supports journey format version 1.');
+    const l=data.lattice;if(!l||typeof l!=='object')throw Error('Missing lattice object.');
+    if(!Array.isArray(l.levels)||!l.levels.length||!Array.isArray(l.nodes)||!l.nodes.length||!Array.isArray(l.edges))throw Error('The lattice needs nonempty levels/nodes arrays and an edges array.');
+    if(l.nodes.length>5000)throw Error('More than 5000 nodes is not supported.');
+    const levels=new Set();
+    for(const v of l.levels){if(!v||!Number.isInteger(Number(v.id))||levels.has(Number(v.id)))throw Error('Invalid or duplicate level ID.');levels.add(Number(v.id))}
+    const nodes=new Map();
+    for(const n of l.nodes){if(!n||typeof n.id!=='string'||!n.id||nodes.has(n.id)||!levels.has(Number(n.level)))throw Error('Invalid, duplicated or unlevelled lattice node.');nodes.set(n.id,n)}
+    for(const e of l.edges){if(!e||!nodes.has(e.from)||!nodes.has(e.to))throw Error('An edge refers to an unknown node.')}
+    const inputSteps=data.steps??data.journey??data.analysis;
+    if(!Array.isArray(inputSteps)||!inputSteps.length)throw Error('Missing nonempty steps array.');
+    if(inputSteps.length>20000)throw Error('More than 20000 steps is not supported.');
+    const steps=inputSteps.map((s,i)=>{
+      if(!s||typeof s!=='object'||Array.isArray(s))throw Error('Step '+(i+1)+' is not an object.');
+      const id=s.node_id===''?null:(s.node_id??null);
+      if(id!==null&&!nodes.has(id))throw Error('Step '+(i+1)+' references an unknown node: '+id);
+      if(id===null&&s.applicability!=='none')throw Error('Step '+(i+1)+' has no node; mark applicability as none.');
+      const n=id===null?null:nodes.get(id);
+      if(n&&s.node_level!=null&&Number(s.node_level)!==Number(n.level))throw Error('Step '+(i+1)+' has a node level that disagrees with the lattice.');
+      return {...s,node_id:id,node_level:n?Number(n.level):null,node_label:s.node_label||n?.label||'Unmapped',text:safeText(s.text,20000),rationale:safeText(s.rationale||s.movement_note||'',5000)};
+    });
+    return {lattice:l,steps,nodes};
+  }
+  function pause(){clearTimeout(app.timer);app.timer=null;app.playing=false;updateButton()}
+  function updateButton(){playBtn.disabled=!app.steps.length;$('playLabel').textContent=app.playing?'Pause':'Replay journey';$('playIcon').textContent=app.playing?'Ⅱ':'▶'}
+  function clearHighlight(){for(const el of app.elementMap.values()){el.classList.remove('visited','current','burst','repeat-burst')}for(const edge of app.edgeMap.values())edge.classList.remove('visited','latest');for(const p of app.svg?.querySelectorAll('.trail,.repeat-ring')||[])p.remove()}
+  function renderLattice(){
+    const l=app.lattice;if(!l)return;
+    const maxWidth=Math.max(960,view.clientWidth-16);
+    const width=maxWidth; const padX=33,nodeW=210,nodeH=67,gapX=17,gapY=13,headerH=37,padY=13,levelGap=15;
+    const columns=Math.max(1,Math.floor((width-2*padX+gapX)/(nodeW+gapX)));
+    const group=new Map();for(const n of l.nodes){let lvl=Number(n.level);if(!group.has(lvl))group.set(lvl,[]);group.get(lvl).push(n)}
+    for(const ns of group.values())ns.sort((a,b)=>String(a.kind||'').localeCompare(String(b.kind||''))||String(a.label||'').localeCompare(String(b.label||'')));
+    app.positions.clear();app.elementMap.clear();app.edgeMap.clear();
+    let y=16;const layouts=[];
+    for(const lev of [...l.levels].sort((a,b)=>Number(a.id)-Number(b.id))){const nodes=group.get(Number(lev.id))||[];const rows=Math.max(1,Math.ceil(nodes.length/columns));const h=headerH+padY+rows*nodeH+(rows-1)*gapY+padY;layouts.push({lev,nodes,y,h});y+=h+levelGap}
+    const height=y+18;
+    const world=document.createElement('div');world.className='world';world.style.width=width+'px';world.style.height=height+'px';app.worldW=width;app.worldH=height;
+    const svg=svgEl('svg',{class:'edges',width,height,viewBox:`0 0 ${width} ${height}`});world.append(svg);app.svg=svg;
+    for(const b of layouts){
+      const band=document.createElement('div');band.className='level-band';band.style.top=b.y+'px';band.style.height=b.h+'px';
+      const cap=document.createElement('div');cap.className='level-heading';cap.append(document.createTextNode(`Level ${b.lev.id} — ${safeText(b.lev.title,120)}`));
+      const hint=document.createElement('span');hint.className='level-desc';hint.textContent=safeText(b.lev.hint||'',170);cap.append(hint);band.append(cap);world.append(band);
+      b.nodes.forEach((node,i)=>{
+        const row=Math.floor(i/columns),col=i%columns;const rowCount=Math.min(columns,b.nodes.length-row*columns);
+        const start=padX+(width-2*padX-(rowCount*nodeW+(rowCount-1)*gapX))/2;
+        const posX=start+(i%columns)*(nodeW+gapX),posY=b.y+headerH+padY+row*(nodeH+gapY);
+        app.positions.set(node.id,{x:posX+nodeW/2,y:posY+nodeH/2});
+        const el=document.createElement('button');el.type='button';el.className='node';el.dataset.kind=['wisdom','concept','standard','risk','case'].includes(node.kind)?node.kind:'concept';el.style.left=posX+'px';el.style.top=posY+'px';el.style.width=nodeW+'px';el.style.height=nodeH+'px';el.title=safeText((node.label||node.id)+' — '+(node.summary||''),1000);
+        const label=document.createElement('span');label.className='node-label';label.textContent=safeText(node.label||node.id,250);
+        const kind=document.createElement('span');kind.className='node-kind';kind.textContent=safeText(node.kind||'concept',50);el.append(label,kind);
+        el.addEventListener('click',()=>inspectNode(node));world.append(el);app.elementMap.set(node.id,el);
+      });
+    }
+    for(const [i,e]of l.edges.entries()){
+      const a=app.positions.get(e.from),b=app.positions.get(e.to);if(!a||!b)continue;
+      const middle=(a.y+b.y)/2;
+      const path=svgEl('path',{d:`M ${a.x} ${a.y} C ${a.x} ${middle}, ${b.x} ${middle}, ${b.x} ${b.y}`,class:'edge'});
+      svg.append(path);const key=e.from+'→'+e.to;app.edgeMap.set(key,path);
+    }
+    view.replaceChildren(world);app.world=world;setViewToStep(app.current,false)
+  }
+  function inspectNode(n){const match=app.steps.findIndex(s=>s.node_id===n.id);$('nowLabel').textContent='Lattice node';$('phrase').textContent=safeText(n.label||n.id,1000);$('reason').textContent=safeText(n.summary||'',1000);$('movement').textContent=`Level ${n.level}`;if(match>=0)$('status').textContent=`This node occurs in step ${match+1} of the imported journey.`}
+  function findPreviousMapped(i){for(let j=i-1;j>=0;j--)if(app.steps[j].node_id)return app.steps[j];return null}
+  function movementFor(i){const step=app.steps[i],prev=findPreviousMapped(i);if(!step.node_id)return{label:'Outside the lattice',cls:''};if(!prev)return{label:`Starting at level ${step.node_level}`,cls:''};
+    const from=Number(prev.node_level),to=Number(step.node_level);
+    if(to<from)return{label:`↑  Abstraction: level ${from} → ${to}`,cls:'up'};
+    if(to>from)return{label:`↓  Toward particulars: level ${from} → ${to}`,cls:'down'};
+    if(prev.node_id===step.node_id)return{label:`↻  Dwelling at level ${to}`,cls:'repeat'};
+    return{label:`↔  Across level ${to}`,cls:''};
+  }
+  function drawTrail(current){const mapped=app.steps.slice(0,current+1).filter(s=>s.node_id);if(!mapped.length)return;
+    for(let i=1;i<mapped.length;i++){
+      const p=app.positions.get(mapped[i-1].node_id),q=app.positions.get(mapped[i].node_id);if(!p||!q)continue;
+      if(p.x===q.x&&p.y===q.y){const c=svgEl('ellipse',{cx:p.x+46,cy:p.y-25,rx:34,ry:20,class:i===mapped.length-1?'repeat-ring':'trail'});app.svg.append(c);continue}
+      const mx=(p.x+q.x)/2;
+      const line=svgEl('path',{d:`M ${p.x} ${p.y} Q ${mx} ${(p.y+q.y)/2-18}, ${q.x} ${q.y}`,class:i===mapped.length-1?'trail latest':'trail'});app.svg.append(line);
+      const direct=app.edgeMap.get(mapped[i-1].node_id+'→'+mapped[i].node_id)||app.edgeMap.get(mapped[i].node_id+'→'+mapped[i-1].node_id);if(direct)direct.classList.add(i===mapped.length-1?'latest':'visited');
+    }
+  }
+  function setViewToStep(i,animate=true){
+    clearHighlight();if(i<0||i>=app.steps.length)return;
+    for(const s of app.steps.slice(0,i+1))if(s.node_id)app.elementMap.get(s.node_id)?.classList.add('visited');
+    drawTrail(i);
+    const s=app.steps[i];if(!s.node_id)return;const el=app.elementMap.get(s.node_id);if(el){el.classList.add('current');if(animate){const prev=findPreviousMapped(i);el.classList.add(prev?.node_id===s.node_id?'repeat-burst':'burst')}}
+    const pt=app.positions.get(s.node_id);if(!pt)return;
+    const margin=80;const left=view.scrollLeft,top=view.scrollTop;
+    const off=pt.x<left+margin||pt.x>left+view.clientWidth-margin||pt.y<top+margin||pt.y>top+view.clientHeight-margin;
+    if(off&&animate){view.scrollTo({left:Math.max(0,pt.x-view.clientWidth/2),top:Math.max(0,pt.y-view.clientHeight/2),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+  }
+  function displayStep(i,animated=true){if(i<0||i>=app.steps.length)return;app.current=i;const s=app.steps[i];const movement=movementFor(i);
+    $('nowLabel').textContent='Text · selection '+(i+1);$('phrase').textContent=s.text||s.node_label||'Unlabelled text';$('reason').textContent=s.rationale||(s.node_id?'Associated with '+s.node_label:'Outside the lattice');
+    $('counter').textContent=`${i+1} / ${app.steps.length}`;$('movement').textContent=movement.label;$('movement').className='movement '+movement.cls;
+    const percentage=100*(i+1)/app.steps.length;$('progressFill').style.width=percentage+'%';$('progress').setAttribute('aria-valuenow',String(Math.round(percentage)));
+    $('status').textContent=s.node_id?`Node: ${s.node_label} · Level ${s.node_level}`:'This line was not mapped to a lattice node.';clearError();setViewToStep(i,animated)
+  }
+  function tick(){if(!app.playing)return;if(app.current>=app.steps.length-1){pause();$('status').textContent='Journey complete · press Replay journey to start again';return}
+    displayStep(app.current+1);app.timer=setTimeout(tick,app.autoDelay)
+  }
+  function toggleReplay(){if(!app.steps.length)return;if(app.playing){pause();$('status').textContent='Paused · press Replay journey to continue';return}
+    if(app.current>=app.steps.length-1)app.current=-1;app.playing=true;updateButton();tick()
+  }
+  async function loadFile(file){if(!file)return;try{
+    if(file.size>12*1024*1024)throw Error('JSON exceeds the 12 MB browser viewer limit.');
+    const content=await file.text();const parsed=JSON.parse(content);const data=validate(parsed);
+    pause();app.lattice=data.lattice;app.steps=data.steps;app.nodes=data.nodes;app.current=-1;
+    $('appTitle').textContent=safeText(app.lattice.meta?.title||'Imported lattice',145);document.title=$('appTitle').textContent+' · JSON replay';
+    $('appSubtitle').textContent=safeText(app.lattice.meta?.subtitle||file.name,215);$('latticeLabel').textContent=safeText(app.lattice.meta?.domainName||'Lattice structure',150);
+    renderLattice();view.scrollTo({left:0,top:0,behavior:'instant'});
+    $('nowLabel').textContent='Journey loaded';$('phrase').textContent=app.steps[0].text||'Journey ready';$('reason').textContent=`${file.name} · ${app.lattice.nodes.length} nodes across ${app.lattice.levels.length} levels`;
+    $('counter').textContent=`0 / ${app.steps.length}`;$('movement').textContent='Press Replay journey';$('movement').className='movement';$('progressFill').style.width='0%';$('progress').setAttribute('aria-valuenow','0');
+    clearError();$('status').textContent='Loaded locally · No analysis or internet used';updateButton()
+  }catch(err){fail(`Cannot load ${file.name}: ${err.message}`)}}
+  $('uploadBtn').addEventListener('click',()=>fileInput.click());fileInput.addEventListener('change',async()=>{const file=fileInput.files?.[0];if(file)await loadFile(file);fileInput.value=''});
+  playBtn.addEventListener('click',toggleReplay);
+  let resizeJob;window.addEventListener('resize',()=>{clearTimeout(resizeJob);resizeJob=setTimeout(()=>{if(app.lattice){renderLattice()}},190)});
+  for(const type of ['dragenter','dragover'])document.addEventListener(type,e=>{if(e.dataTransfer?.types?.includes('Files')){e.preventDefault();document.body.classList.add('dragging')}});
+  for(const type of ['dragleave','drop'])document.addEventListener(type,e=>{e.preventDefault();document.body.classList.remove('dragging')});
+  document.addEventListener('drop',e=>{const file=e.dataTransfer?.files?.[0];if(file)loadFile(file)});
+  document.addEventListener('keydown',e=>{if(e.code==='Space'&&app.steps.length&&!['BUTTON','INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){e.preventDefault();toggleReplay()}});
+  updateButton();
+})();
+</script>
+</body>
+</html>
