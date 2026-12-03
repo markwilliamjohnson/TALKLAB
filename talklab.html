@@ -11,13 +11,18 @@
   button{font-family:inherit;cursor:pointer} button:focus-visible,input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
   header{height:74px;flex:0 0 auto;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border)}
   .heading{min-width:0}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.12em;color:#4772b8;text-transform:uppercase;margin-bottom:3px}.heading h1{margin:0;font-size:19px;line-height:1.22;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:min(58vw,900px)}.heading p{font-size:11px;color:var(--muted);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .actions{display:flex;gap:9px;align-items:center;flex-shrink:0}.action{font-size:13px;font-weight:770;border-radius:11px;padding:11px 16px;border:1px solid #ced8e7;background:white;color:#193650;box-shadow:0 2px 5px rgba(0,0,0,.025);transition:filter .12s,transform .12s}.action:hover{filter:brightness(.97)}.action:active{transform:translateY(1px)}.action.primary{background:#245cda;color:white;border-color:#245cda;min-width:150px;box-shadow:0 5px 13px #2465d92b}.action:disabled{opacity:.42;cursor:not-allowed}.act-icon{font-size:16px;vertical-align:-1px;margin-right:6px}.kbd{font-size:11px;color:#64748b}
+  .actions{display:flex;gap:9px;align-items:center;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}.action{font-size:13px;font-weight:770;border-radius:11px;padding:11px 16px;border:1px solid #ced8e7;background:white;color:#193650;box-shadow:0 2px 5px rgba(0,0,0,.025);transition:filter .12s,transform .12s}.action:hover{filter:brightness(.97)}.action:active{transform:translateY(1px)}.action.primary{background:#245cda;color:white;border-color:#245cda;min-width:150px;box-shadow:0 5px 13px #2465d92b}.action:disabled{opacity:.42;cursor:not-allowed}.act-icon{font-size:16px;vertical-align:-1px;margin-right:6px}.kbd{font-size:11px;color:#64748b}
+  .speed-control{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:158px;padding:1px 6px 1px 2px;color:#33435d;cursor:pointer}
+  .speed-label{font-size:11px;font-weight:760;display:flex;align-items:baseline;justify-content:space-between;gap:12px;white-space:nowrap}
+  .speed-label output{font-size:13px;color:#245cda;font-variant-numeric:tabular-nums;font-weight:850}
+  .speed-control input[type=range]{width:158px;max-width:100%;margin:0;accent-color:#245cda;cursor:pointer}
+  .speed-control input[type=range]:focus-visible{border-radius:6px}
   main{display:flex;flex:1;min-height:0;flex-direction:column;padding:11px;gap:10px}
   .canvas-card{min-height:120px;flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
   .canvas-heading{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);min-height:43px}.canvas-heading h2{font-size:12px;letter-spacing:.03em;font-weight:800;margin:0}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);align-items:center;flex-wrap:wrap}.legend span{white-space:nowrap}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}.legend-dot.orange{background:var(--orange)}.legend-dot.green{background:var(--green)}.legend-dot.purple{background:var(--purple)}
   #graph{flex:1;position:relative;overflow:auto;overscroll-behavior:contain;background:linear-gradient(#fff,#f7f9fd)}.world{position:relative;min-width:860px}.edges{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}.level-band{position:absolute;left:12px;right:12px;border:1px dashed #d7e0ec;border-radius:14px;background:rgba(248,250,254,.8)}.level-band .level-heading{position:absolute;top:12px;left:18px;right:12px;font-size:12px;font-weight:850;color:#33435d;line-height:1.2}.level-desc{font-weight:450;color:#7a879b;margin-left:11px;font-size:11px}
   .node{position:absolute;display:block;text-align:left;border:1px solid #d8e0ee;background:white;border-radius:12px;padding:9px 11px;box-shadow:0 4px 11px #162c4d0e;color:#14243b;overflow:hidden;white-space:normal;line-height:1.22;transition:border-color .2s,background .2s,box-shadow .2s,opacity .2s,transform .15s}.node:hover{transform:translateY(-1px);border-color:#93b5e5}.node-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:12px;font-weight:850}.node-kind{display:inline-block;color:#778397;background:#f1f4f8;border-radius:100px;padding:2px 7px;font-size:9px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;margin-top:6px}.node[data-kind=wisdom]{border-left:3px solid #88573a}.node[data-kind=concept]{border-left:3px solid #2895c5}.node[data-kind=standard]{border-left:3px solid #179d67}.node[data-kind=risk]{border-left:3px solid #de5073}.node[data-kind=case]{border-left:3px solid #ee9a40}
-  .node.visited{border-color:#4faf77;background:#f4fff7}.node.visited:not(.current){box-shadow:0 3px 12px #22a95e13}.node.current{background:#fff8ef;border:2px solid #ff8534;box-shadow:0 0 0 6px #ff98302c,0 8px 22px #c45a3033;z-index:2}.node.current .node-label{color:#843e14}.node.burst{animation:beat .75s ease-in-out}.node.repeat-burst{animation:repeatbeat 1s ease-in-out}
+  .node.visited{border-color:#4faf77;background:#f4fff7}.node.visited:not(.current){box-shadow:0 3px 12px #22a95e13}.node.current{background:#fff8ef;border:2px solid #ff8534;box-shadow:0 0 0 6px #ff98302c,0 8px 22px #c45a3033;z-index:2}.node.current .node-label{color:#843e14}.node.burst{animation:beat var(--pulse-duration, .75s) ease-in-out}.node.repeat-burst{animation:repeatbeat var(--repeat-duration, 1s) ease-in-out}
   @keyframes beat{0%{transform:scale(.97)}30%{transform:scale(1.07)}65%{transform:scale(.99)}100%{transform:scale(1)}}
   @keyframes repeatbeat{0%{transform:scale(.97)}25%{transform:scale(1.1)}50%{transform:scale(.96)}75%{transform:scale(1.08)}100%{transform:scale(1)}}
   .edge{stroke:#d3dce9;stroke-width:1.5;fill:none}.edge.visited{stroke:#91cda9;stroke-width:2.8}.edge.latest{stroke:#fa9a54;stroke-width:3.4}.trail{fill:none;stroke:#8755c8;stroke-width:3;opacity:.78;stroke-dasharray:8 6}.trail.latest{stroke:#fa741c;stroke-width:4;opacity:1;stroke-dasharray:none}.repeat-ring{fill:none;stroke:#f97316;stroke-width:4;stroke-dasharray:6 4}
@@ -25,7 +30,7 @@
   .narrative{height:154px;flex:0 0 auto;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.65fr);gap:16px;padding:17px 21px;overflow:hidden}
   .narrative-main{min-width:0;overflow:auto}.section-hint{color:#61728a;letter-spacing:.09em;text-transform:uppercase;font-size:10px;font-weight:850;margin:0 0 6px}.phrase{margin:0;font-size:clamp(16px,1.5vw,23px);font-weight:710;line-height:1.36;letter-spacing:-.016em}.reason{margin:6px 0 0;font-size:12px;color:#64748b;line-height:1.35}.narrative-aside{padding-left:19px;border-left:1px solid #e0e6f0;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.counter{font-size:12px;font-weight:780;color:#34445d}.counter .numeric{font-size:19px;color:#1c2c48;letter-spacing:-.02em}.movement{font-size:14px;font-weight:760;color:#475569;line-height:1.32}.movement.up{color:#2563eb}.movement.down{color:#16915d}.movement.repeat{color:#ad5513}.progress{height:7px;border-radius:100px;background:#e9edf5;overflow:hidden}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#5d8ae5,#905dca,#f97316);border-radius:100px;transition:width .3s ease}.status{min-height:15px;font-size:10px;color:#7b899b}
   .dragging #graph{outline:3px dashed #5794e9;outline-offset:-7px}.dragging #graph:after{content:'Drop journey JSON here';position:absolute;inset:12px;background:#edf5ffdf;display:grid;place-items:center;font-weight:800;font-size:22px;pointer-events:none}
-  @media(max-width:790px){header{padding:9px 12px;height:auto;min-height:72px;gap:8px}.heading h1{font-size:15px;max-width:34vw}.heading p{font-size:10px;max-width:36vw}.action{padding:10px 10px;font-size:11px}.action.primary{min-width:110px}.act-icon{margin-right:1px} main{padding:7px;gap:7px}.narrative{grid-template-columns:1fr 185px;gap:10px;height:143px;padding:11px}.narrative-aside{padding-left:9px}.phrase{font-size:16px}.canvas-heading{padding:8px}.legend{gap:8px}.level-desc{display:none}}
+  @media(max-width:790px){header{padding:9px 12px;height:auto;min-height:72px;gap:8px;flex-wrap:wrap}.heading h1{font-size:15px;max-width:34vw}.heading p{font-size:10px;max-width:36vw}.action{padding:10px 10px;font-size:11px}.action.primary{min-width:110px}.act-icon{margin-right:1px}.speed-control{min-width:116px}.speed-control input[type=range]{width:116px} main{padding:7px;gap:7px}.narrative{grid-template-columns:1fr 185px;gap:10px;height:143px;padding:11px}.narrative-aside{padding-left:9px}.phrase{font-size:16px}.canvas-heading{padding:8px}.legend{gap:8px}.level-desc{display:none}}
   @media(max-height:540px){.narrative{height:118px;padding:9px 13px}.reason{font-size:11px}.canvas-heading{min-height:34px;padding:6px 11px}header{min-height:60px;height:60px}}
   @media(prefers-reduced-motion:reduce){.node,.progress-fill{transition:none}.node.burst,.node.repeat-burst{animation:none}}
 </style>
@@ -40,6 +45,10 @@
   <div class="actions">
     <input id="jsonFile" type="file" accept=".json,application/json" hidden aria-label="Choose journey JSON file">
     <button class="action" id="uploadBtn" type="button"><span class="act-icon" aria-hidden="true">↑</span>Upload JSON</button>
+    <label class="speed-control" for="speedRange" title="Adjust the time between selections, including while replaying">
+      <span class="speed-label">Animation speed <output id="speedValue" for="speedRange">1×</output></span>
+      <input id="speedRange" type="range" min="0.25" max="4" step="0.25" value="1" aria-label="Animation speed" aria-valuetext="1 times normal speed">
+    </label>
     <button class="action primary" id="replayBtn" type="button" disabled><span id="playIcon" class="act-icon" aria-hidden="true">▶</span><span id="playLabel">Replay journey</span></button>
   </div>
 </header>
@@ -59,7 +68,7 @@
 (()=>{'use strict';
   const $=id=>document.getElementById(id);
   const view=$('graph'),fileInput=$('jsonFile'),playBtn=$('replayBtn');
-  const app={lattice:null,steps:[],nodes:new Map(),positions:new Map(),elementMap:new Map(),edgeMap:new Map(),current:-1,timer:null,playing:false,world:null,svg:null,worldW:0,worldH:0,autoDelay:1600};
+  const app={lattice:null,steps:[],nodes:new Map(),positions:new Map(),elementMap:new Map(),edgeMap:new Map(),current:-1,timer:null,playing:false,world:null,svg:null,worldW:0,worldH:0,autoDelay:1600,speed:1};
   const svgNS='http://www.w3.org/2000/svg';
   const svgEl=(tag,attrs={})=>{const e=document.createElementNS(svgNS,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e};
   const safeText=(x,limit=1200)=>String(x??'').slice(0,limit);
@@ -90,6 +99,18 @@
       return {...s,node_id:id,node_level:n?Number(n.level):null,node_label:s.node_label||n?.label||'Unmapped',text:safeText(s.text,20000),rationale:safeText(s.rationale||s.movement_note||'',5000)};
     });
     return {lattice:l,steps,nodes};
+  }
+  function stepDelay(){return Math.max(80,Math.round(app.autoDelay/app.speed))}
+  function setSpeed(value){
+    const v=Number(value);
+    app.speed=Number.isFinite(v)?Math.min(4,Math.max(.25,v)):1;
+    const label=Number.isInteger(app.speed)?String(app.speed):String(Number(app.speed.toFixed(2)));
+    $('speedValue').textContent=label+'×';
+    $('speedRange').setAttribute('aria-valuetext',label+' times normal speed');
+    document.documentElement.style.setProperty('--pulse-duration',(0.75/app.speed).toFixed(3)+'s');
+    document.documentElement.style.setProperty('--repeat-duration',(1/app.speed).toFixed(3)+'s');
+    // Reschedule from now rather than leaving the old (possibly very slow) timer running.
+    if(app.playing){clearTimeout(app.timer);app.timer=setTimeout(tick,stepDelay())}
   }
   function pause(){clearTimeout(app.timer);app.timer=null;app.playing=false;updateButton()}
   function updateButton(){playBtn.disabled=!app.steps.length;$('playLabel').textContent=app.playing?'Pause':'Replay journey';$('playIcon').textContent=app.playing?'Ⅱ':'▶'}
@@ -165,7 +186,7 @@
     $('status').textContent=s.node_id?`Node: ${s.node_label} · Level ${s.node_level}`:'This line was not mapped to a lattice node.';clearError();setViewToStep(i,animated)
   }
   function tick(){if(!app.playing)return;if(app.current>=app.steps.length-1){pause();$('status').textContent='Journey complete · press Replay journey to start again';return}
-    displayStep(app.current+1);app.timer=setTimeout(tick,app.autoDelay)
+    displayStep(app.current+1);app.timer=setTimeout(tick,stepDelay())
   }
   function toggleReplay(){if(!app.steps.length)return;if(app.playing){pause();$('status').textContent='Paused · press Replay journey to continue';return}
     if(app.current>=app.steps.length-1)app.current=-1;app.playing=true;updateButton();tick()
@@ -183,6 +204,8 @@
   }catch(err){fail(`Cannot load ${file.name}: ${err.message}`)}}
   $('uploadBtn').addEventListener('click',()=>fileInput.click());fileInput.addEventListener('change',async()=>{const file=fileInput.files?.[0];if(file)await loadFile(file);fileInput.value=''});
   playBtn.addEventListener('click',toggleReplay);
+  $('speedRange').addEventListener('input',e=>setSpeed(e.target.value));
+  setSpeed($('speedRange').value);
   let resizeJob;window.addEventListener('resize',()=>{clearTimeout(resizeJob);resizeJob=setTimeout(()=>{if(app.lattice){renderLattice()}},190)});
   for(const type of ['dragenter','dragover'])document.addEventListener(type,e=>{if(e.dataTransfer?.types?.includes('Files')){e.preventDefault();document.body.classList.add('dragging')}});
   for(const type of ['dragleave','drop'])document.addEventListener(type,e=>{e.preventDefault();document.body.classList.remove('dragging')});
